@@ -25,6 +25,12 @@ jobs:
         run: powershell -NoProfile -ExecutionPolicy Bypass -File tools/publish.ps1 -SelfContained
       - name: Build installer
         run: '& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" installer\Lecksplorer.iss'
+      - name: Create checksums
+        shell: pwsh
+        run: |
+          Get-FileHash publish/Lecksplorer-Setup.exe, publish/Lecksplorer-win-x64.zip -Algorithm SHA256 |
+            ForEach-Object { "{0}  {1}" -f $_.Hash.ToLower(), (Split-Path $_.Path -Leaf) } |
+            Set-Content -Path publish/SHA256SUMS.txt -Encoding ascii
       - name: Create GitHub release
         shell: pwsh
         env:
@@ -33,5 +39,6 @@ jobs:
           gh release create "$env:GITHUB_REF_NAME" `
             publish/Lecksplorer-Setup.exe `
             publish/Lecksplorer-win-x64.zip `
+            publish/SHA256SUMS.txt `
             --title "Lecksplorer $env:GITHUB_REF_NAME" `
             --generate-notes
