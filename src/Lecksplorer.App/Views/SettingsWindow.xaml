@@ -1,0 +1,236 @@
+﻿<Window x:Class="Lecksplorer.App.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:infra="clr-namespace:Lecksplorer.App.Infrastructure"
+        Title="{infra:Loc Settings}" Width="780" Height="580" MinWidth="700" MinHeight="500"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{StaticResource WindowBackgroundBrush}">
+    <Border Margin="14" Background="{StaticResource CardBrush}" BorderBrush="{StaticResource BorderBrush}"
+            BorderThickness="1" CornerRadius="9" ClipToBounds="True">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="190" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Background="#F7FAFB" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,1,0">
+                <StackPanel>
+                    <TextBlock Text="{infra:Loc Settings}" FontSize="18" FontWeight="SemiBold" Margin="18,18,18,14" />
+                    <ListBox x:Name="NavList" BorderThickness="0" Background="Transparent"
+                             SelectionChanged="NavList_SelectionChanged" SelectedIndex="0">
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter Property="Padding" Value="18,9" />
+                                <Setter Property="FontSize" Value="13" />
+                                <Setter Property="Foreground" Value="{StaticResource TextBrush}" />
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                        <ListBoxItem Content="{infra:Loc General}" />
+                        <ListBoxItem Content="{infra:Loc Performance}" />
+                        <ListBoxItem Content="{infra:Loc Tags}" />
+                        <ListBoxItem Content="{infra:Loc Columns}" />
+                        <ListBoxItem Content="{infra:Loc Language}" />
+                        <ListBoxItem Content="{infra:Loc AboutPage}" />
+                    </ListBox>
+                </StackPanel>
+            </Border>
+
+            <Grid Grid.Column="1" Margin="24,20">
+                <!-- General -->
+                <StackPanel x:Name="PageGeneral">
+                    <TextBlock Text="{infra:Loc General}" Style="{StaticResource SectionHeader}" />
+                    <CheckBox Content="{infra:Loc Recurse}" IsChecked="{Binding Settings.Recurse}" Margin="0,0,0,10" />
+                    <CheckBox Content="{infra:Loc RetainDate}" IsChecked="{Binding Settings.RetainFileDate}" Margin="0,0,0,10" />
+                    <CheckBox Content="{infra:Loc ReadOnly}" IsChecked="{Binding Settings.UpdateReadOnly}" Margin="0,0,0,10" />
+                    <CheckBox Content="{infra:Loc AutoUpdate}" IsChecked="{Binding Settings.CheckUpdatesAtStartup}" Margin="0,0,0,10" />
+                    <CheckBox Content="{infra:Loc Shell}" IsChecked="{Binding Settings.ShellIntegration}" Margin="0,0,0,10" />
+                    <CheckBox Content="{infra:Loc AutoScroll}" IsChecked="{Binding Settings.AutoScroll}" Margin="0,0,0,10" />
+                    <CheckBox Content="{infra:Loc EndDialog}" IsChecked="{Binding Settings.ShowCompletionDialog}" Margin="0,0,0,10" />
+                    <CheckBox Content="{infra:Loc ToolbarCaptions}" IsChecked="{Binding Settings.ShowToolbarCaptions}" />
+                </StackPanel>
+
+                <!-- Performance -->
+                <StackPanel x:Name="PagePerformance" Visibility="Collapsed">
+                    <TextBlock Text="{infra:Loc Performance}" Style="{StaticResource SectionHeader}" />
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="170" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{infra:Loc ThreadPriority}" VerticalAlignment="Center" />
+                        <ComboBox Grid.Column="1" SelectedIndex="{Binding ThreadPriorityIndex}">
+                            <ComboBoxItem Content="{infra:Loc PriorityIdle}" />
+                            <ComboBoxItem Content="{infra:Loc PriorityLowest}" />
+                            <ComboBoxItem Content="{infra:Loc PriorityLower}" />
+                            <ComboBoxItem Content="{infra:Loc PriorityNormal}" />
+                            <ComboBoxItem Content="{infra:Loc PriorityHigher}" />
+                            <ComboBoxItem Content="{infra:Loc PriorityHighest}" />
+                            <ComboBoxItem Content="{infra:Loc PriorityCritical}" />
+                        </ComboBox>
+                    </Grid>
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="170" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{infra:Loc Threads}" VerticalAlignment="Center" />
+                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                            <Slider Width="220" Minimum="1" Maximum="{Binding MaxThreads}" TickFrequency="1"
+                                    IsSnapToTickEnabled="True" Value="{Binding Settings.Threads}" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding Settings.Threads}" Width="32" TextAlignment="Right" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Grid>
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="170" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{infra:Loc BpmRange}" VerticalAlignment="Center" />
+                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                            <TextBlock Text="{infra:Loc Min}" VerticalAlignment="Center" Margin="0,0,6,0" />
+                            <TextBox Width="70" Text="{Binding Settings.MinBpm}" />
+                            <TextBlock Text="{infra:Loc Max}" VerticalAlignment="Center" Margin="16,0,6,0" />
+                            <TextBox Width="70" Text="{Binding Settings.MaxBpm}" />
+                        </StackPanel>
+                    </Grid>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="170" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{infra:Loc Notation}" VerticalAlignment="Center" />
+                        <ComboBox Grid.Column="1" SelectedIndex="{Binding NotationIndex}">
+                            <ComboBoxItem Content="{infra:Loc NotationClassic}" />
+                            <ComboBoxItem Content="{infra:Loc NotationOpen}" />
+                            <ComboBoxItem Content="{infra:Loc NotationLancelot}" />
+                        </ComboBox>
+                    </Grid>
+                    <CheckBox Content="{infra:Loc AiTempo}" IsChecked="{Binding Settings.UseAiTempo}" Margin="0,18,0,4" />
+                    <TextBlock Text="{infra:Loc AiTempoNote}" FontSize="11.5"
+                               Foreground="{StaticResource MutedBrush}" Margin="0,0,0,0" TextWrapping="Wrap" />
+                    <TextBlock Text="{infra:Loc PriorityNote}" FontSize="11.5"
+                               Foreground="{StaticResource MutedBrush}" Margin="0,16,0,0" TextWrapping="Wrap" />
+                </StackPanel>
+
+                <!-- Tags -->
+                <StackPanel x:Name="PageTags" Visibility="Collapsed">
+                    <TextBlock Text="{infra:Loc Tags}" Style="{StaticResource SectionHeader}" />
+                    <Grid Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="170" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{infra:Loc Id3Version}" VerticalAlignment="Center" />
+                        <ComboBox Grid.Column="1" SelectedIndex="{Binding Id3Index}">
+                            <ComboBoxItem Content="{infra:Loc Id3Auto}" />
+                            <ComboBoxItem Content="{infra:Loc Id3v24}" />
+                            <ComboBoxItem Content="{infra:Loc Id3v23}" />
+                        </ComboBox>
+                    </Grid>
+                    <CheckBox Content="{infra:Loc CommonTags}" IsChecked="{Binding Settings.UpdateCommonTags}" Margin="0,0,0,12" />
+                    <Grid Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="170" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{infra:Loc Comment}" VerticalAlignment="Center" />
+                        <ComboBox Grid.Column="1" SelectedIndex="{Binding CommentModeIndex}">
+                            <ComboBoxItem Content="{infra:Loc CommentNone}" />
+                            <ComboBoxItem Content="{infra:Loc CommentFront}" />
+                            <ComboBoxItem Content="{infra:Loc CommentOverwrite}" />
+                        </ComboBox>
+                    </Grid>
+                    <CheckBox Content="{infra:Loc InitialKeyTag}" IsChecked="{Binding Settings.UpdateInitialKeyTag}" Margin="0,0,0,12" />
+                    <CheckBox Content="{infra:Loc TbpmTag}" IsChecked="{Binding Settings.UpdateTbpmTag}" />
+                    <TextBlock Text="{infra:Loc TagMappingNote}"
+                               FontSize="11.5" Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,22,0,0" />
+                </StackPanel>
+
+                <!-- Columns -->
+                <StackPanel x:Name="PageColumns" Visibility="Collapsed">
+                    <TextBlock Text="{infra:Loc Columns}" Style="{StaticResource SectionHeader}" />
+                    <TextBlock Text="{infra:Loc ColumnsNote}"
+                               Foreground="{StaticResource MutedBrush}" TextWrapping="Wrap" Margin="0,0,0,16" />
+                    <UniformGrid Columns="2" Margin="0,0,0,16">
+                        <StackPanel Margin="0,0,16,10">
+                            <TextBlock Text="{infra:Loc ColArtist}" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding Settings.ColumnWidths[0]}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,0,10">
+                            <TextBlock Text="{infra:Loc ColTitle}" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding Settings.ColumnWidths[1]}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,10">
+                            <TextBlock Text="{infra:Loc ColDuration}" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding Settings.ColumnWidths[2]}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,0,10">
+                            <TextBlock Text="{infra:Loc ColBpm}" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding Settings.ColumnWidths[3]}" />
+                        </StackPanel>
+                        <StackPanel Margin="0,0,16,10">
+                            <TextBlock Text="{infra:Loc ColKey}" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding Settings.ColumnWidths[4]}" />
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="{infra:Loc ColStatus}" Style="{StaticResource FieldLabel}" />
+                            <TextBox Text="{Binding Settings.ColumnWidths[5]}" />
+                        </StackPanel>
+                    </UniformGrid>
+                    <Button Content="{infra:Loc ResetColumns}" Width="180" Height="30" HorizontalAlignment="Left"
+                            Click="ResetColumns_Click" />
+                </StackPanel>
+
+                <!-- Language -->
+                <StackPanel x:Name="PageLanguage" Visibility="Collapsed">
+                    <TextBlock Text="{infra:Loc Language}" Style="{StaticResource SectionHeader}" />
+                    <ComboBox Width="240" HorizontalAlignment="Left" SelectedIndex="{Binding LanguageIndex}">
+                        <ComboBoxItem Content="English" />
+                        <ComboBoxItem Content="Deutsch" />
+                        <ComboBoxItem Content="Русский" />
+                    </ComboBox>
+                    <TextBlock Text="{infra:Loc LanguageNote}" FontSize="11.5"
+                               Foreground="{StaticResource MutedBrush}" Margin="0,12,0,0" />
+                </StackPanel>
+
+                <!-- About -->
+                <StackPanel x:Name="PageAbout" Visibility="Collapsed">
+                    <TextBlock Text="{infra:Loc AboutPage}" Style="{StaticResource SectionHeader}" />
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                        <Border Width="46" Height="46" CornerRadius="10" Background="{StaticResource AccentBrush}">
+                            <TextBlock Text="♫" Foreground="White" FontSize="24" HorizontalAlignment="Center"
+                                       VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel Margin="12,0,0,0">
+                            <TextBlock Text="Lecksplorer" FontSize="20" FontWeight="SemiBold" />
+                            <TextBlock Text="{infra:Loc AboutTagline}" Foreground="{StaticResource MutedBrush}" />
+                        </StackPanel>
+                    </StackPanel>
+                    <TextBlock Text="{infra:Loc VersionText}" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,14" />
+                    <TextBlock TextWrapping="Wrap" Margin="0,0,0,10" Text="{infra:Loc AboutCredits}" />
+                    <TextBlock TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,14"
+                               Text="{infra:Loc DonateNote}" />
+                    <StackPanel Orientation="Horizontal">
+                        <Button Content="{infra:Loc CheckNow}" Width="130" Height="30"
+                                Click="CheckUpdates_Click" />
+                        <Button Content="{infra:Loc DonateButton}" Height="30" Padding="14,0" Margin="8,0,0,0"
+                                Style="{StaticResource AccentButton}" Click="Donate_Click" />
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+
+            <Border Grid.Row="1" Grid.ColumnSpan="2" Background="#F7FAFB" BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="0,1,0,0" Padding="14,10">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="{infra:Loc OK}" Width="92" Height="32" Margin="0,0,8,0"
+                            Style="{StaticResource AccentButton}" Click="Ok_Click" IsDefault="True" />
+                    <Button Content="{infra:Loc Cancel}" Width="92" Height="32" IsCancel="True" />
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

@@ -1,0 +1,29 @@
+# Changelog
+
+All notable changes to Lecksplorer are listed in this file.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and the project uses [Semantic Versioning](https://semver.org/).
+
+## [1.0.0] - 2026-12-15
+
+First public release.
+
+### Added
+
+- BPM detection with 30-second window analysis, an octave check and a beat-grid
+  refinement. Long intros do not hide the main tempo.
+- Musical key detection with Classic, Open Key and Camelot/Lancelot notation.
+- Optional local AI tempo check with the Beat This! model (ONNX Runtime). It
+  runs only when the regular detector has low confidence, and it works offline.
+- Tag reading and writing for BPM, key and comment in formats supported by
+  TagLib# (MP3, FLAC, WAV, M4A and others).
+- Playback, file properties, CSV export, iTunes library refresh, drag and drop
+  and an Explorer context menu.
+- Interface in English, German and Russian.
+- Portable zip package, Inno Setup installer script and a publish script that
+  bundles FFmpeg and the AI model files.
+- GitHub Actions workflows for CI and releases.
+- License texts and third-party notices, including Beat This! (MIT), ONNX
+  Runtime (MIT) and FFmpeg (GPL v3).
+
+[1.0.0]: https://github.com/leckminartor/Lecksplorer/releases/tag/v1.0.0

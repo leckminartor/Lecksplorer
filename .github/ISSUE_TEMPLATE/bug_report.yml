@@ -1,0 +1,47 @@
+name: Bug report
+description: Report a problem with Lecksplorer.
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for your report. Do not attach copyrighted audio files or private data.
+  - type: input
+    id: version
+    attributes:
+      label: Lecksplorer version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: "Windows 11 23H2"
+    validations:
+      required: true
+  - type: dropdown
+    id: ai
+    attributes:
+      label: AI tempo check
+      options:
+        - Off (default)
+        - On
+        - Not sure
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Describe the problem and the steps to reproduce it.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+  - type: input
+    id: format
+    attributes:
+      label: Audio format
+      placeholder: "MP3, FLAC, WAV, M4A, ..."

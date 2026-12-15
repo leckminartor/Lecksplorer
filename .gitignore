@@ -1,0 +1,24 @@
+# Build output
+bin/
+obj/
+
+# Published binaries and archives
+publish/
+
+# Test output
+TestResults/
+
+# IDE files
+.vs/
+.idea/
+*.user
+*.suo
+
+# Freebuff project data
+.freebuff/
+
+# AI model binaries (publish.ps1 downloads them; releases include them)
+models/*.onnx
+
+# Partial downloads
+*.part

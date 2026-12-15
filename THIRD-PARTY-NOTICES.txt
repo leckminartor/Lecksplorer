@@ -1,0 +1,55 @@
+Lecksplorer third-party notices
+
+FFmpeg
+------
+Lecksplorer uses FFmpeg for audio decoding. The FFmpeg project licenses its
+core under the GNU Lesser General Public License (LGPL) 2.1 or later, and
+builds with optional GPL components under the GNU General Public License (GPL)
+version 3.
+
+The ffmpeg.exe bundled in the official Lecksplorer releases is the gyan.dev
+"full build" for Windows, built with --enable-gpl and --enable-version3. That
+binary is licensed under the GNU General Public License version 3. The license
+text is in licenses/GPL-3.0.txt. Lecksplorer starts ffmpeg.exe as a separate
+program and does not link it into the application. The corresponding source
+code, build scripts and license are available at
+https://www.gyan.dev/ffmpeg/builds/ and https://ffmpeg.org/download.html.
+
+If you replace tools/ffmpeg.exe with another FFmpeg build, that build's license
+applies. A build without GPL components can be distributed under the LGPL.
+
+TagLib#
+--------
+Lecksplorer uses TagLib# (TagLibSharp) for audio metadata. TagLib# is licensed
+under the GNU Lesser General Public License (LGPL) 2.1.
+Source: https://github.com/mono/taglib-sharp
+
+NAudio
+------
+Lecksplorer uses NAudio for playback. NAudio is licensed under the MIT License.
+Source: https://github.com/naudio/NAudio
+
+.NET
+----
+Lecksplorer is built on .NET 8 and WPF, licensed under the MIT License.
+Source: https://dotnet.microsoft.com/
+
+ONNX Runtime
+------------
+Lecksplorer uses ONNX Runtime (Microsoft.ML.OnnxRuntime) to run the optional
+tempo model on the local computer. ONNX Runtime is licensed under the MIT
+License. Source: https://github.com/microsoft/onnxruntime
+
+Beat This!
+-----------
+The optional AI tempo check uses the Beat This! beat tracking model (Foscarin,
+Schlueter and Widmer, ISMIR 2024). The code and the published model weights
+are released under the MIT License. Source: https://github.com/CPJKU/beat_this
+The ONNX export comes from https://huggingface.co/ossia-music/beat-this-onnx
+(MIT License). Lecksplorer ships these model files (logmel.onnx and
+beat_this_final0.onnx) in the models folder next to the application. The
+license texts are in licenses/Beat-This-LICENSE.txt and
+licenses/beat-this-onnx-LICENSE.txt. If a model file is missing or damaged,
+Lecksplorer downloads it from the address above.
+
+The Lecksplorer user interface, analysis code, and brand are original work by DJ LECK.

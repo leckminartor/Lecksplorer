@@ -1,0 +1,22 @@
+name: Feature request
+description: Suggest an idea or an improvement for Lecksplorer.
+title: "[Feature] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem should it solve?
+      description: Describe your use case.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What do you want?
+      description: Describe the feature.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Other options
+      description: Other solutions or tools you know.

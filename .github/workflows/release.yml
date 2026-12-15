@@ -1,0 +1,37 @@
+name: Release
+
+on:
+  push:
+    tags: [ 'v*' ]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Install FFmpeg and Inno Setup
+        run: choco install ffmpeg innosetup -y --no-progress
+      - name: Build
+        run: dotnet build Lecksplorer.sln -c Release
+      - name: Test
+        run: dotnet test tests/Lecksplorer.Tests/Lecksplorer.Tests.csproj -c Release --no-build --logger "console;verbosity=normal"
+      - name: Publish app (self-contained) and zip
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tools/publish.ps1 -SelfContained
+      - name: Build installer
+        run: '& "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" installer\Lecksplorer.iss'
+      - name: Create GitHub release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$env:GITHUB_REF_NAME" `
+            publish/Lecksplorer-Setup.exe `
+            publish/Lecksplorer-win-x64.zip `
+            --title "Lecksplorer $env:GITHUB_REF_NAME" `
+            --generate-notes
