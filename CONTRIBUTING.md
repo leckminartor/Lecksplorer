@@ -31,7 +31,26 @@ dotnet test tests/Lecksplorer.Tests/Lecksplorer.Tests.csproj --logger "console;v
 - Do not commit build output, `publish/`, `ffmpeg.exe` or `models/*.onnx`.
   Releases ship these files.
 - Update `README.md` and `CHANGELOG.md` when a user sees the change.
+- Increase the version number with every change to the app (see below).
 - Run the build and the tests before you open the pull request.
+
+## Versioning
+
+Every change to the app increases the version number. Use semantic versioning:
+
+- **Patch** (1.0.1): bug fixes and small changes.
+- **Minor** (1.1.0): new features, compatible with older versions.
+- **Major** (2.0.0): breaking changes, for example a new settings format.
+
+Change these places in the same commit:
+
+1. `src/Lecksplorer.App/Lecksplorer.App.csproj`: `<Version>` is the source of
+   truth. The About windows and the update check read this value.
+2. `installer/Lecksplorer.iss`: `#define AppVersion` must match.
+3. `CHANGELOG.md`: add an entry for the new version.
+
+Then commit, tag the commit as `vX.Y.Z` and push the tag. The release workflow
+builds the zip and the installer and creates the GitHub release.
 
 By sending a pull request you agree that your work is released under the
 MIT License in `LICENSE`.

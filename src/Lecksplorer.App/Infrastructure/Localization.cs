@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.Reflection;
 using System.Windows.Data;
 using System.Windows.Markup;
 
@@ -11,6 +12,18 @@ public sealed class LocalizationManager : INotifyPropertyChanged
 
     private string _language = "en";
     public string Language => _language;
+
+    /// <summary>Application version from the entry assembly (set by &lt;Version&gt; in the app project).</summary>
+    public static string AppVersion { get; } = GetAppVersion();
+
+    private static string GetAppVersion()
+    {
+        var assembly = Assembly.GetEntryAssembly() ?? typeof(LocalizationManager).Assembly;
+        var text = assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion
+                   ?? assembly.GetName().Version?.ToString() ?? "1.0.0";
+        var plus = text.IndexOf('+');
+        return plus >= 0 ? text[..plus] : text;
+    }
 
     private static readonly Dictionary<string, Dictionary<string, string>> All = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -135,7 +148,7 @@ public sealed class LocalizationManager : INotifyPropertyChanged
             ["Duration"] = "Duration",
             ["Key"] = "Key",
             ["Bpm"] = "BPM",
-            ["VersionText"] = "Version 1.0 by DJ LECK",
+            ["VersionText"] = $"Version {AppVersion} by DJ LECK",
             ["AboutTagline"] = "BPM and Key Analyzer by DJ LECK",
             ["AboutCredits"] = "Audio decoding by FFmpeg (GPL v3). Audio tags by TagLib# (LGPL). Playback by NAudio (MIT). AI tempo: Beat This! (MIT) and ONNX Runtime (MIT). Analysis is an independent implementation; results can differ from other tools on ambiguous tracks.",
             ["DonateButton"] = "Donate with PayPal",
@@ -297,7 +310,7 @@ public sealed class LocalizationManager : INotifyPropertyChanged
             ["Duration"] = "Dauer",
             ["Key"] = "Tonart",
             ["Bpm"] = "BPM",
-            ["VersionText"] = "Version 1.0 von DJ LECK",
+            ["VersionText"] = $"Version {AppVersion} von DJ LECK",
             ["AboutTagline"] = "BPM- und Tonart-Analyse von DJ LECK",
             ["AboutCredits"] = "Audiodekodierung mit FFmpeg (GPL v3). Tags mit TagLib# (LGPL). Wiedergabe mit NAudio (MIT). Tempo-KI: Beat This! (MIT) und ONNX Runtime (MIT). Die Analyse ist eine eigene Implementierung; bei mehrdeutigen Titeln können die Ergebnisse von anderen Programmen abweichen.",
             ["DonateButton"] = "Mit PayPal spenden",
@@ -459,7 +472,7 @@ public sealed class LocalizationManager : INotifyPropertyChanged
             ["Duration"] = "Длительность",
             ["Key"] = "Тональность",
             ["Bpm"] = "BPM",
-            ["VersionText"] = "Версия 1.0 от DJ LECK",
+            ["VersionText"] = $"Версия {AppVersion} от DJ LECK",
             ["AboutTagline"] = "Определение BPM и тональности от DJ LECK",
             ["AboutCredits"] = "Декодирование звука: FFmpeg (GPL v3). Теги: TagLib# (LGPL). Воспроизведение: NAudio (MIT). ИИ темпа: Beat This! (MIT) и ONNX Runtime (MIT). Анализ — собственная реализация; на неоднозначных треках результаты могут отличаться от других программ.",
             ["DonateButton"] = "Поддержать через PayPal",

@@ -34,5 +34,6 @@ public static class UpdateChecker
     }
 
     public static Version CurrentVersion =>
-        typeof(UpdateChecker).Assembly.GetName().Version ?? new Version(1, 0, 0, 0);
+        (System.Reflection.Assembly.GetEntryAssembly() ?? typeof(UpdateChecker).Assembly).GetName().Version
+        ?? new Version(1, 0, 0, 0);
 }

@@ -1,7 +1,7 @@
 ; Inno Setup script for Lecksplorer. Build the publish folder first:
 ;   powershell -ExecutionPolicy Bypass -File tools/publish.ps1 -SelfContained
 #define AppName "Lecksplorer"
-#define AppVersion "1.0.0"
+#define AppVersion "1.0.1"
 #define AppPublisher "DJ LECK"
 #define AppExe "Lecksplorer.exe"
 

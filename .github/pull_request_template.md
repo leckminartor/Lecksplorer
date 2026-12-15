@@ -11,5 +11,5 @@ Link the issue or describe the problem.
 - [ ] `dotnet build Lecksplorer.sln -c Release` passes.
 - [ ] `dotnet test tests/Lecksplorer.Tests/Lecksplorer.Tests.csproj` passes.
 - [ ] I did not add binaries (`.exe`, `.onnx`, `.zip`) to git.
-- [ ] I updated `README.md` or `CHANGELOG.md` if the user sees a change.
+- [ ] I increased the version number (`Lecksplorer.App.csproj` and `Lecksplorer.iss`) and added a `CHANGELOG.md` entry.
 - [ ] My change uses the MIT License.

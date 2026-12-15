@@ -132,12 +132,15 @@ dotnet test tests/Lecksplorer.Tests/Lecksplorer.Tests.csproj --logger "console;v
 
 ## Versioning and updates
 
-- The app version is set in `src/Lecksplorer.App/Lecksplorer.App.csproj`
-  (`<Version>`) and in `installer/Lecksplorer.iss` (`#define AppVersion`). The
-  About texts in `src/Lecksplorer.App/Infrastructure/Localization.cs` also show
-  the version (currently "1.0") and must match a new release.
+Every change to the app increases the version number (semantic versioning).
+
+- The version is set in `src/Lecksplorer.App/Lecksplorer.App.csproj`
+  (`<Version>`). The About windows and the update check use this value.
+- `installer/Lecksplorer.iss` (`#define AppVersion`) must have the same value.
+- Add an entry to `CHANGELOG.md`, commit, push a tag `vX.Y.Z` and the release
+  workflow creates the release.
 - The update check is off unless `UpdateUrl` in `settings.json` is set to a JSON
-  file like `{"version":"1.0.1","url":"https://example.com/download"}`. There is
+  file like `{"version":"1.0.2","url":"https://example.com/download"}`. There is
   no UI field for this URL.
 
 ## Repository layout

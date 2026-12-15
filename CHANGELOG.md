@@ -4,6 +4,20 @@ All notable changes to Lecksplorer are listed in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-15
+
+### Changed
+
+- The version text in the About sections now comes from the app version.
+- The version number must increase with every change. The rule is written down
+  in `CONTRIBUTING.md`.
+
+### Fixed
+
+- The update check compared the update server version with the version of the
+  core library instead of the app version.
+- The release workflow now adds a `SHA256SUMS.txt` file to each release.
+
 ## [1.0.0] - 2026-12-15
 
 First public release.
@@ -26,4 +40,5 @@ First public release.
 - License texts and third-party notices, including Beat This! (MIT), ONNX
   Runtime (MIT) and FFmpeg (GPL v3).
 
+[1.0.1]: https://github.com/leckminartor/Lecksplorer/releases/tag/v1.0.1
 [1.0.0]: https://github.com/leckminartor/Lecksplorer/releases/tag/v1.0.0
