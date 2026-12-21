@@ -4,6 +4,19 @@ All notable changes to Lecksplorer are listed in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.3] - 2026-12-21
+
+### Changed
+
+- NAudio 2.2.1 → 2.4.0 (App and Player).
+
+### Fixed
+
+- The NAudio 2.4.0 bump had broken the `net8.0` build: `WaveOutEvent` from
+  `NAudio.WinMM` no longer resolves against a platform-neutral TFM.
+  `Lecksplorer.Player` now targets `net8.0-windows`, so the Windows audio
+  asset is used again and playback keeps working.
+
 ## [1.0.2] - 2026-12-21
 
 ### Changed
