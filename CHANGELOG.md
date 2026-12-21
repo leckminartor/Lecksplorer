@@ -4,6 +4,17 @@ All notable changes to Lecksplorer are listed in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.2] - 2026-12-21
+
+### Changed
+
+- Dependency maintenance: xunit 2.5.3 → 2.9.3, Microsoft.NET.Test.Sdk 17.8.0 → 18.13.0,
+  coverlet.collector 6.0.0 → 10.1.1 and Microsoft.ML.OnnxRuntime 1.27.0 → 1.32.0.
+- CI actions: actions/checkout v4 → v7, actions/setup-dotnet v4 → v6.
+- NAudio stays on 2.2.1 for now: the 2.4.0 bump broke the build (`WaveOutEvent`
+  no longer resolves in `Lecksplorer.Player`); revisit with a player fix in a
+  dedicated change.
+
 ## [1.0.1] - 2026-12-15
 
 ### Changed
