@@ -4,6 +4,13 @@ All notable changes to Lecksplorer are listed in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.4] - 2026-12-23
+
+### Changed
+
+- Dependency maintenance: xunit.runner.visualstudio 2.5.3 → 4.0.2
+  (test runner update from Dependabot #8).
+
 ## [1.0.3] - 2026-12-21
 
 ### Changed
